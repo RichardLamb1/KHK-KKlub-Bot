@@ -171,7 +171,7 @@ async def add_kklub(interaction: discord.Interaction, username: str):
 
     roles = [role.name for role in user.roles]
 
-    if not (roles.__contains__("Pledges") or roles.__contains__("Actives")):
+    if not (roles.__contains__("Pledges") or roles.__contains__("Actives") or roles.__contains__("Worms")):
         await interaction.followup.send("Invalid user! Only Actives or Pledges can be KKlubbed!")
         return
     

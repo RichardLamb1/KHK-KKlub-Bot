@@ -219,7 +219,7 @@ async def add_pin_report(interaction: discord.Interaction, username: str):
         return
     roles = [role.name for role in user.roles]
 
-    if not roles.__contains__("Pledges"):
+    if not (roles.__contains__("Pledges") or roles.__contains__("Worms")):
         await interaction.followup.send("Not a Pledge Nerd")
         return
 
@@ -240,7 +240,7 @@ async def check_pin_report(interaction: discord.Interaction):
     await interaction.response.defer()
     user = interaction.user
     roles = [role.name for role in user.roles]
-    if roles.__contains__("Pledges"):
+    if (roles.__contains__("Pledges") or roles.__contains__("Worms")):
         points = pin_database.get_user_point(interaction.user.id)
         await interaction.followup.send("You have " + str(points) + " Pin Report(s)")
         return
